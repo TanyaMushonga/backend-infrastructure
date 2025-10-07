@@ -1,14 +1,14 @@
 // Sample health check for Node.js application
 // Place this file in the root of your Node.js repository
 
-const http = require('http');
+const http = require("http");
 
 const options = {
-  hostname: 'localhost',
+  hostname: "localhost",
   port: process.env.PORT || 3000,
-  path: '/health',
-  method: 'GET',
-  timeout: 2000
+  path: "/health",
+  method: "GET",
+  timeout: 2000,
 };
 
 const req = http.request(options, (res) => {
@@ -19,11 +19,11 @@ const req = http.request(options, (res) => {
   }
 });
 
-req.on('error', () => {
+req.on("error", () => {
   process.exit(1);
 });
 
-req.on('timeout', () => {
+req.on("timeout", () => {
   req.destroy();
   process.exit(1);
 });
