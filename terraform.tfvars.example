@@ -1,0 +1,36 @@
+# Example terraform.tfvars file
+# Copy this file to terraform.tfvars and fill in your values
+
+# Project configuration
+project_name = "my-nodejs-app"
+environment  = "dev"
+aws_region   = "us-east-1"
+
+# GitHub repository configuration
+github_owner  = "your-github-username"
+github_repo   = "your-repo-name"
+github_branch = "main"
+
+# Notification email for pipeline events
+notification_email = "your-email@example.com"
+
+# ECS configuration (optional - uses defaults if not specified)
+# container_port       = 3000
+# ecs_desired_capacity = 2
+# ecs_min_capacity     = 1
+# ecs_max_capacity     = 10
+# ecs_cpu              = 512
+# ecs_memory           = 1024
+
+# VPC configuration (optional - uses defaults if not specified)
+# vpc_cidr             = "10.0.0.0/16"
+# private_subnet_cidrs = ["10.0.1.0/24", "10.0.2.0/24"]
+# public_subnet_cidrs  = ["10.0.101.0/24", "10.0.102.0/24"]
+
+# Application secrets (these will be stored in AWS Secrets Manager)
+application_secrets = {
+  DATABASE_URL = "postgresql://your-db-host:5432/your-database"
+  JWT_SECRET   = "your-super-secret-jwt-key"
+  API_KEY      = "your-third-party-api-key"
+  REDIS_URL    = "redis://your-redis-host:6379"
+}
