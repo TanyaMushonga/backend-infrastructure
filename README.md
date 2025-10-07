@@ -114,10 +114,10 @@ Your Node.js application should:
 ### Sample Health Check Endpoint
 
 ```javascript
-app.get('/health', (req, res) => {
-  res.status(200).json({ 
-    status: 'healthy', 
-    timestamp: new Date().toISOString() 
+app.get("/health", (req, res) => {
+  res.status(200).json({
+    status: "healthy",
+    timestamp: new Date().toISOString(),
   });
 });
 ```
@@ -136,35 +136,44 @@ The application automatically receives these environment variables:
 ## Monitoring and Alerting
 
 ### CloudWatch Dashboard
+
 Access your monitoring dashboard at:
+
 ```
 https://<region>.console.aws.amazon.com/cloudwatch/home?region=<region>#dashboards
 ```
 
 ### Alarms
+
 The infrastructure creates alarms for:
+
 - High CPU utilization (>80%)
 - High memory utilization (>85%)
 - Failed CodeBuild builds
 
 ### Notifications
+
 Configure email notifications by setting the `notification_email` variable.
 
 ## Security
 
 ### IAM Roles
+
 Each service uses dedicated IAM roles with minimal permissions:
+
 - **ECS Execution Role**: Pull images, access Secrets Manager
 - **ECS Task Role**: Runtime permissions for the application
 - **CodeBuild Role**: Build and push images, update ECS
 - **CodePipeline Role**: Orchestrate the pipeline
 
 ### Network Security
+
 - ECS tasks run in private subnets
 - Load balancer in public subnets
 - Security groups restrict traffic
 
 ### Secrets Management
+
 - Application secrets stored in AWS Secrets Manager
 - GitHub token secured in Secrets Manager
 - No plaintext secrets in configuration
@@ -172,12 +181,16 @@ Each service uses dedicated IAM roles with minimal permissions:
 ## Scaling
 
 ### Auto Scaling
+
 ECS service automatically scales based on:
+
 - CPU utilization (target: 70%)
 - Memory utilization (target: 80%)
 
 ### Manual Scaling
+
 Adjust these variables:
+
 ```hcl
 ecs_desired_capacity = 2    # Default number of tasks
 ecs_min_capacity     = 1    # Minimum tasks
@@ -189,15 +202,18 @@ ecs_max_capacity     = 10   # Maximum tasks
 ### Common Issues
 
 1. **Pipeline fails at source stage**
+
    - Verify GitHub token has correct permissions
    - Check repository name and branch
 
 2. **Build fails**
+
    - Check buildspec.yml syntax
    - Verify Dockerfile builds locally
    - Review CodeBuild logs in CloudWatch
 
 3. **ECS tasks fail health checks**
+
    - Ensure `/health` endpoint returns 200
    - Check application logs in CloudWatch
    - Verify container port configuration
@@ -225,7 +241,9 @@ aws codepipeline start-pipeline-execution --name <pipeline-name>
 ## Cost Optimization
 
 ### Development Environment
+
 For development, consider:
+
 ```hcl
 ecs_desired_capacity = 1
 ecs_cpu              = 256
@@ -233,7 +251,9 @@ ecs_memory           = 512
 ```
 
 ### Production Environment
+
 For production, consider:
+
 ```hcl
 ecs_desired_capacity = 3
 ecs_cpu              = 1024
@@ -243,6 +263,7 @@ ecs_memory           = 2048
 ## Clean Up
 
 To destroy all resources:
+
 ```bash
 terraform destroy
 ```
@@ -252,6 +273,7 @@ terraform destroy
 ## Support
 
 For issues and questions:
+
 1. Check the [Troubleshooting](#troubleshooting) section
 2. Review AWS CloudWatch logs
 3. Consult AWS documentation for specific services
