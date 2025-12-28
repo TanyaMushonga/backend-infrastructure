@@ -16,6 +16,53 @@ The infrastructure creates the following AWS services:
 - **Application Load Balancer**: Routes traffic to ECS tasks
 - **VPC with public/private subnets**: Network isolation and security
 
+```mermaid
+graph TD
+    subgraph VPC ["VPC (Network Isolation)"]
+        subgraph Public_Subnets ["Public Subnets"]
+            ALB["Application Load Balancer"]
+            NAT["NAT Gateway"]
+        end
+
+        subgraph Private_Subnets ["Private Subnets"]
+            ECS_Service["ECS Service (Fargate)"]
+            Tasks["ECS Tasks (Node.js App)"]
+        end
+    end
+
+    subgraph CI_CD ["CI/CD Pipeline"]
+        GitHub[("GitHub Repository")]
+        CodePipeline["AWS CodePipeline"]
+        CodeBuild["AWS CodeBuild"]
+        ECR[("Amazon ECR\n(Container Registry)")]
+    end
+
+    subgraph Monitoring ["Monitoring & Secrets"]
+        CloudWatch["Amazon CloudWatch\n(Logs & Alarms)"]
+        SecretsManager["AWS Secrets Manager\n(Env Vars & Tokens)"]
+    end
+
+    %% Traffic Flow
+    User((User)) -->|HTTPS| ALB
+    ALB -->|HTTP| ECS_Service
+    ECS_Service --> Tasks
+    Tasks -->|Logs| CloudWatch
+    Tasks -->|Get Secrets| SecretsManager
+    Tasks -->|Outbound Traffic| NAT
+
+    %% Deployment Flow
+    GitHub -->|Push/Merge| CodePipeline
+    CodePipeline -->|Source| CodeBuild
+    CodeBuild -->|Build & Push| ECR
+    CodeBuild -->|Update Service| ECS_Service
+    ECS_Service -->|Pull Image| ECR
+
+    classDef aws fill:#FF9900,stroke:#232F3E,color:white;
+    classDef git fill:#333,stroke:#333,color:white;
+    class ALB,NAT,ECS_Service,Tasks,CodePipeline,CodeBuild,CloudWatch,SecretsManager aws;
+    class GitHub git;
+```
+
 ## Features
 
 - ✅ **Modular Design**: Organized into logical modules for reusability
