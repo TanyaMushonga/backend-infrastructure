@@ -27,3 +27,8 @@ variable "codebuild_project_name" {
   description = "Name of the CodeBuild project"
   type        = string
 }
+
+variable "ecs_log_group_name" {
+  description = "Name of the ECS CloudWatch Log Group"
+  type        = string
+}
