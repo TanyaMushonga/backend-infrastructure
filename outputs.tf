@@ -36,15 +36,15 @@ output "ecs_service_name" {
   value       = module.ecs.service_name
 }
 
-output "load_balancer_dns" {
-  description = "DNS name of the load balancer"
-  value       = module.ecs.load_balancer_dns
-}
-
-output "load_balancer_hosted_zone_id" {
-  description = "Hosted zone ID of the load balancer"
-  value       = module.ecs.load_balancer_hosted_zone_id
-}
+# output "load_balancer_dns" {
+#   description = "DNS name of the load balancer"
+#   value       = module.ecs.load_balancer_dns
+# }
+# 
+# output "load_balancer_hosted_zone_id" {
+#   description = "Hosted zone ID of the load balancer"
+#   value       = module.ecs.load_balancer_hosted_zone_id
+# }
 
 # CodePipeline outputs
 output "codepipeline_name" {
@@ -77,7 +77,7 @@ output "secrets_manager_arn" {
 # CloudWatch outputs
 output "cloudwatch_log_group_name" {
   description = "Name of the CloudWatch log group"
-  value       = module.monitoring.log_group_name
+  value       = module.ecs.cloudwatch_log_group_name
 }
 
 # EventBridge outputs
