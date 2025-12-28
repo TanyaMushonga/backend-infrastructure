@@ -112,6 +112,7 @@ module "monitoring" {
   environment          = var.environment
   ecs_cluster_name     = module.ecs.cluster_name
   ecs_service_name     = module.ecs.service_name
+  ecs_log_group_name   = module.ecs.cloudwatch_log_group_name
   codepipeline_name    = module.codepipeline.pipeline_name
   codebuild_project_name = module.codebuild.project_name
 }
