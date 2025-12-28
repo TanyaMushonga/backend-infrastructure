@@ -2,9 +2,7 @@
 # Creates CloudWatch alarms, dashboards, and log groups
 
 # CloudWatch Log Group for application logs (already created in ECS module, but referenced here)
-data "aws_cloudwatch_log_group" "ecs" {
-  name = "/ecs/${var.project_name}-${var.environment}"
-}
+
 
 # CloudWatch Dashboard for monitoring
 resource "aws_cloudwatch_dashboard" "main" {
@@ -79,7 +77,7 @@ resource "aws_cloudwatch_dashboard" "main" {
         height = 6
 
         properties = {
-          query   = "SOURCE '/ecs/${var.project_name}-${var.environment}'\n| fields @timestamp, @message\n| sort @timestamp desc\n| limit 100"
+          query   = "SOURCE '${var.ecs_log_group_name}'\n| fields @timestamp, @message\n| sort @timestamp desc\n| limit 100"
           region  = data.aws_region.current.name
           title   = "Recent Application Logs"
         }
