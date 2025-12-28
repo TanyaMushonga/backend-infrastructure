@@ -57,6 +57,12 @@ resource "aws_s3_bucket_public_access_block" "codepipeline_artifacts" {
   restrict_public_buckets = true
 }
 
+# CodeStar Connection for GitHub Source
+resource "aws_codestarconnections_connection" "github" {
+  name          = "${var.project_name}-${var.environment}-github"
+  provider_type = "GitHub"
+}
+
 # CodePipeline
 resource "aws_codepipeline" "main" {
   name     = "${var.project_name}-${var.environment}-pipeline"
@@ -73,16 +79,15 @@ resource "aws_codepipeline" "main" {
     action {
       name             = "Source"
       category         = "Source"
-      owner            = "ThirdParty"
-      provider         = "GitHub"
+      owner            = "AWS"
+      provider         = "CodeStarSourceConnection"
       version          = "1"
       output_artifacts = ["source_output"]
 
       configuration = {
-        Owner      = var.github_owner
-        Repo       = var.github_repo
-        Branch     = var.github_branch
-        OAuthToken = data.aws_secretsmanager_secret_version.github_token.secret_string
+        ConnectionArn    = aws_codestarconnections_connection.github.arn
+        FullRepositoryId = "${var.github_owner}/${var.github_repo}"
+        BranchName       = var.github_branch
       }
     }
   }
@@ -109,13 +114,4 @@ resource "aws_codepipeline" "main" {
     Name        = "${var.project_name}-${var.environment}-pipeline"
     Environment = var.environment
   }
-}
-
-# Data source to retrieve GitHub token from Secrets Manager
-data "aws_secretsmanager_secret" "github_token" {
-  name = var.github_token_secret
-}
-
-data "aws_secretsmanager_secret_version" "github_token" {
-  secret_id = data.aws_secretsmanager_secret.github_token.id
 }
