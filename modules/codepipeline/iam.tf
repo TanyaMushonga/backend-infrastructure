@@ -73,9 +73,9 @@ resource "aws_iam_role_policy" "codepipeline_codebuild_policy" {
   })
 }
 
-# CodePipeline policy for Secrets Manager access (GitHub token)
-resource "aws_iam_role_policy" "codepipeline_secrets_policy" {
-  name = "${var.project_name}-${var.environment}-codepipeline-secrets"
+# CodePipeline policy for CodeStar Connection
+resource "aws_iam_role_policy" "codepipeline_codestar_policy" {
+  name = "${var.project_name}-${var.environment}-codepipeline-codestar"
   role = aws_iam_role.codepipeline_role.id
 
   policy = jsonencode({
@@ -84,9 +84,9 @@ resource "aws_iam_role_policy" "codepipeline_secrets_policy" {
       {
         Effect = "Allow"
         Action = [
-          "secretsmanager:GetSecretValue"
+          "codestar-connections:UseConnection"
         ]
-        Resource = data.aws_secretsmanager_secret.github_token.arn
+        Resource = aws_codestarconnections_connection.github.arn
       }
     ]
   })
