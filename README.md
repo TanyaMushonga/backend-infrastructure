@@ -1,5 +1,7 @@
 # Node.js Backend CI/CD Infrastructure on AWS
 
+![Architecture Diagram](./aws_architecture_backend_deployment.png)
+
 This Terraform template provisions a complete CI/CD pipeline for a Node.js containerized backend application on AWS. The infrastructure includes all necessary components for automated building, testing, and deployment.
 
 ## Architecture Overview
