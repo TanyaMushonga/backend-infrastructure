@@ -4,9 +4,15 @@ output "dashboard_url" {
 }
 
 output "log_group_name" {
-  description = "Name of the CloudWatch log group"
-  value       = data.aws_cloudwatch_log_group.ecs.name
+  description = "Name of the ECS log group"
+  value       = var.ecs_log_group_name
 }
+
+# output "log_group_arn" {
+#   description = "ARN of the ECS log group"
+#   value       = aws_cloudwatch_log_group.ecs.arn
+# }
+
 
 output "sns_topic_arn" {
   description = "ARN of the SNS topic for alerts"
